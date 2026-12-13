@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027 Work Plan</title>
+<style>
+  :root {
+    --bg:#f4f5fb; --card:#fff; --text:#1f2937; --muted:#6b7280; --border:#e5e7eb;
+    --fin:#b45309; --fin-bg:#fef3c7; --hq:#2563eb; --hq-bg:#dbeafe;
+    --ose:#9333ea; --ose-bg:#f3e8ff; --adm:#047857; --adm-bg:#d1fae5;
+    --hol:#dc2626; --hol-bg:#fee2e2; color-scheme:light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg:#0f172a; --card:#1e293b; --text:#e2e8f0; --muted:#94a3b8; --border:#334155;
+      --fin:#fbbf24; --fin-bg:#422c0b; --hq:#60a5fa; --hq-bg:#172554;
+      --ose:#c084fc; --ose-bg:#3b0764; --adm:#34d399; --adm-bg:#0b3b2e;
+      --hol:#f87171; --hol-bg:#451a1a; color-scheme:dark;
+    }
+  }
+  * { box-sizing:border-box; }
+  body { font-family:system-ui,"Segoe UI",sans-serif; background:var(--bg); color:var(--text);
+         max-width:1100px; margin:0 auto; padding:24px 16px; }
+  h1 { margin:0 0 8px; color:#059669; }
+  h2 { margin:0 0 10px; font-size:1.2rem; }
+  .back { margin:0 0 4px; }
+  .back a { display:inline-block; padding:12px 0; color:inherit; }
+  p, li { font-size:0.9rem; }
+  button { min-height:44px; padding:10px 16px; border:1px solid var(--border); border-radius:10px;
+           background:var(--card); color:var(--text); font:inherit; cursor:pointer; }
+  .tools { display:flex; flex-wrap:wrap; gap:10px; margin:12px 0; }
+  .key { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; }
+  .tag { padding:2px 8px; border-radius:6px; font-size:0.78rem; }
+  .fin { color:var(--fin); background:var(--fin-bg); }
+  .hq  { color:var(--hq);  background:var(--hq-bg); }
+  .ose { color:var(--ose); background:var(--ose-bg); }
+  .adm { color:var(--adm); background:var(--adm-bg); }
+  .hol { color:var(--hol); background:var(--hol-bg); }
+  .tentative { border:1px dashed currentColor; }
+  /* Republic Polytechnic term periods: a coloured bar along the top of each day */
+  .p-teach { --period:#059669; } .p-flw { --period:#f59e0b; } .p-exam { --period:#e11d48; }
+  .p-break { --period:#0ea5e9; } .p-vac { --period:#8b5cf6; }
+  .day.period { border-top:6px solid var(--period); }
+  .periods { display:flex; flex-direction:column; gap:4px; margin:0 0 10px; }
+  .pill { border-left:10px solid var(--period); padding-left:8px; font-size:0.82rem; white-space:pre-line; }
+  .month { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:16px; margin-bottom:20px; }
+  .grid { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:3px; }
+  .dow { font-size:0.72rem; color:var(--muted); text-align:center; text-transform:uppercase; }
+  .day { min-height:74px; border:1px solid var(--border); border-radius:8px; padding:3px; }
+  .day.weekend { opacity:0.65; }
+  .day.holiday { background:var(--hol-bg); }
+  .blank { border:none; }
+  .num { font-size:0.75rem; color:var(--muted); }
+  .day .tag { display:block; margin-top:3px; padding:1px 4px; font-size:0.7rem; overflow-wrap:anywhere; }
+  .agenda { margin:12px 0 0; padding:0; list-style:none; }
+  .agenda li { display:flex; gap:10px; padding:5px 0; border-top:1px solid var(--border); }
+  .agenda b { flex:0 0 86px; }
+  /* Phones: the grid shows coloured bars only; the dated list below it carries the text */
+  @media screen and (max-width:640px) {
+    .month { padding:10px; }
+    .day { min-height:46px; }
+    .day .tag { height:6px; padding:0; font-size:0; }
+  }
+  @media print {
+    :root { --bg:#fff; --card:#fff; --text:#000; --muted:#444; --border:#ccc; }
+    body { padding:0; max-width:none; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+    .tools, .back { display:none; }
+    .month { break-before:page; border:none; padding:0; }
+    .day { min-height:62px; }
+    .agenda li { padding:2px 0; font-size:0.75rem; }
+  }
+</style>
+</head>
+<body>
+<p class="back"><a href="how-to/index.html">← How-to guide</a></p>
+<h1>2027 Work Plan</h1>
+<p>Dashed entries are <strong>tentative</strong>: the OSE meeting dates are placeholders (third Wednesday of January, April, July and October) until confirmed. The SILAS dates are proposed from last year's emails.</p>
+<ul>
+  <li>As needed, not dated: record space bookings (reply to requester, CC All Lead Partner group); escalate out-of-scope procurement and e-resource work to Hui Pheng or Amarjeet.</li>
+  <li>Planned dates to adjust if needed: invoice processing (3rd working day), GRN chase (6th), ESG staff numbers (5th, once you have access), HQ slides (Monday a week before the meeting), compiling OSE input (Friday before the slides go out).</li>
+</ul>
+<div class="tools">
+  <button type="button" id="ics">Download for Outlook / Google Calendar (.ics)</button>
+  <button type="button" onclick="print()">Print / save as PDF</button>
+</div>
+<div class="key">
+  <span class="tag fin">Finance</span><span class="tag hq">HQ meetings</span>
+  <span class="tag ose">OSE quarterly</span><span class="tag adm">Admin</span>
+  <span class="tag hol">Public holiday</span>
+</div>
+<div class="periods">
+  <span class="pill p-teach"><b>Teaching weeks</b>: library 8am to 8pm; Saturday 9am to 1pm</span>
+  <span class="pill p-flw"><b>Flexible learning week</b>: weekdays until 9pm; Saturday 9am to 6pm</span>
+  <span class="pill p-exam"><b>Final and make-up assessment</b>: weekdays until 9pm; Saturday 9am to 6pm</span>
+  <span class="pill p-break"><b>Term break</b>: library 9am to 6pm</span>
+  <span class="pill p-vac"><b>Vacation</b>: library 9am to 6pm; closed Saturdays</span>
+</div>
+<p>Term dates: <a href="https://www.rp.edu.sg/student/academic-matters/academic-calendar/">RP student academic calendar</a> (page updated 16 September 2026). Library hours: Library Manager handover document, which gives no Saturday hours for term breaks. Closed Saturdays during vacation. Closed Sundays and public holidays.</p>
+<main id="months"></main>
+
+<script>
+const YEAR = 2027;
+// Source: Ministry of Manpower press release of 18 June 2026.
+const HOLIDAYS = {
+  '2027-01-01': "New Year's Day", '2027-02-06': 'Chinese New Year', '2027-02-07': 'Chinese New Year',
+  '2027-02-08': 'Chinese New Year holiday', '2027-03-10': 'Hari Raya Puasa', '2027-03-26': 'Good Friday',
+  '2027-05-01': 'Labour Day', '2027-05-17': 'Hari Raya Haji', '2027-05-20': 'Vesak Day',
+  '2027-08-09': 'National Day', '2027-10-28': 'Deepavali', '2027-12-25': 'Christmas Day'
+};
+// Republic Polytechnic term periods: [first day, last day, type, name].
+const PERIODS = [
+  ['2026-12-14', '2027-01-03', 'break', 'Term break'],
+  ['2027-01-04', '2027-02-14', 'teach', 'Teaching weeks (AY2026 Sem 2)'],
+  ['2027-02-15', '2027-02-21', 'flw', 'Flexible learning week 2'],
+  ['2027-02-22', '2027-03-09', 'exam', 'Final and make-up assessment'],
+  ['2027-03-10', '2027-04-18', 'vac', 'Vacation'],
+  ['2027-04-19', '2027-06-06', 'teach', 'Teaching weeks (AY2027 Sem 1)'],
+  ['2027-06-07', '2027-06-13', 'flw', 'Flexible learning week 1'],
+  ['2027-06-14', '2027-06-27', 'break', 'Term break'],
+  ['2027-06-28', '2027-08-08', 'teach', 'Teaching weeks (AY2027 Sem 1)'],
+  ['2027-08-09', '2027-08-15', 'flw', 'Flexible learning week 2'],
+  ['2027-08-16', '2027-08-31', 'exam', 'Final and make-up assessment'],
+  ['2027-09-01', '2027-10-17', 'vac', 'Vacation'],
+  ['2027-10-18', '2027-12-05', 'teach', 'Teaching weeks (AY2027 Sem 2)'],
+  ['2027-12-06', '2027-12-12', 'flw', 'Flexible learning week 1'],
+  ['2027-12-13', '2028-01-02', 'break', 'Term break']
+];
+// Library opening hours for each type of period, from the handover document.
+const HOURS = {
+  teach: 'Weekdays: 8am to 8pm\nSaturday: 9am to 1pm',
+  flw: 'Weekdays: until 9pm\nSaturday: 9am to 6pm',
+  exam: 'Weekdays: until 9pm\nSaturday: 9am to 6pm',
+  break: 'Weekdays: 9am to 6pm\nSaturday: hours not stated',
+  vac: 'Weekdays: 9am to 6pm\nSaturday: closed'
+};
+const periodOn = key => PERIODS.find(([from, to]) => key >= from && key <= to);
+const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const addDays = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+const isWorkday = d => d.getDay() % 6 !== 0 && !HOLIDAYS[iso(d)];
+function workday(month, n) { // the nth working day of a month
+  let d = new Date(YEAR, month, 1), count = 0;
+  for (;; d = addDays(d, 1)) if (isWorkday(d) && ++count === n) return d;
+}
+function nthWeekday(year, month, weekday, n) {
+  const first = new Date(year, month, 1);
+  return new Date(year, month, 1 + (weekday - first.getDay() + 7) % 7 + (n - 1) * 7);
+}
+
+const events = [];
+function add(date, type, short, title, tentative) {
+  if (date.getFullYear() === YEAR) events.push({ date: iso(date), type, short, title, tentative: !!tentative });
+}
+for (let m = 0; m < 12; m++) {
+  add(workday(m, 1), 'fin', 'Revenue report', 'Approve the monthly revenue report and reply to Rosyati');
+  add(workday(m, 2), 'fin', 'Invoice check', 'Check the manpower invoice has arrived; email Priya if not');
+  add(workday(m, 3), 'fin', 'Process invoice', 'Process the manpower invoice and send the approval to Lee Kong Sing');
+  add(workday(m, 5), 'adm', 'ESG numbers', 'Enter monthly staff numbers on the ESG platform');
+  add(workday(m, 6), 'fin', 'Chase GRN', "Chase the GRN if it isn't completed");
+}
+// HQ meeting: first Monday. Months 1-12 cover February 2027 to January 2028 for the slides.
+for (let m = 0; m <= 12; m++) {
+  const meeting = nthWeekday(YEAR, m, 1, 1);
+  add(meeting, 'hq', 'HQ meeting', 'HQ meeting (first Monday)');
+  let send = addDays(meeting, -7);
+  while (!isWorkday(send)) send = addDays(send, 1);
+  const label = meeting.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+  add(send, 'hq', 'HQ slides', `Send the HQ meeting slides for the ${label} meeting (ask Huda to cover if unavailable)`);
+}
+for (const m of [0, 3, 6, 9]) {
+  const meeting = nthWeekday(YEAR, m, 3, 3);
+  add(addDays(meeting, -14), 'ose', 'OSE: ask staff', 'Ask all staff for input on the OSE meeting report, with a submission date', true);
+  add(addDays(meeting, -5), 'ose', 'OSE: compile', 'Compile staff input into the OSE meeting slides', true);
+  add(addDays(meeting, -2), 'ose', 'OSE: send slides', 'Send the slides to OSE', true);
+  add(meeting, 'ose', 'OSE meeting', 'OSE quarterly meeting; check the next two meetings are booked', true);
+}
+// Staff claims: the 12th, or the 13th if the 12th is not a working day. If neither is, the day before.
+for (let m = 0; m < 12; m++) {
+  let d = new Date(YEAR, m, 12);
+  if (!isWorkday(d)) d = isWorkday(addDays(d, 1)) ? addDays(d, 1) : addDays(d, -1);
+  add(d, 'adm', 'Staff claims', 'Approve staff claims in TimeSoft (12th: by 6.30pm; 13th: by 11.30am; confirm with Hui Pheng if both are non-working days)');
+}
+// Duties from the Library Manager handover document: [date, type, short label, title, tentative]
+[
+  ['05-03', 'adm', 'Annual report', 'Annual report: send the template to the team with a deadline'],
+  ['05-24', 'adm', 'Chase report', 'Annual report: chase missing team sections'],
+  ['06-15', 'adm', 'Annual report', 'Annual report: send to Lee Kong Sing for clearance'],
+  ['06-30', 'adm', 'File report', 'Annual report: chase HOD approval and file it'],
+  ['10-04', 'adm', 'Half-year report', 'Half-yearly report: send the template to the team with a deadline'],
+  ['10-25', 'adm', 'Chase report', 'Half-yearly report: chase missing team sections'],
+  ['11-15', 'adm', 'Half-year report', 'Half-yearly report: send to Lee Kong Sing for clearance'],
+  ['11-30', 'adm', 'File report', 'Half-yearly report: chase HOD approval and file it'],
+  ['01-27', 'ose', 'OSE minutes', 'Vet OSE meeting minutes (chase Hadri), send to OSE and file', true],
+  ['04-28', 'ose', 'OSE minutes', 'Vet OSE meeting minutes (chase Hadri), send to OSE and file', true],
+  ['07-28', 'ose', 'OSE minutes', 'Vet OSE meeting minutes (chase Hadri), send to OSE and file', true],
+  ['10-27', 'ose', 'OSE minutes', 'Vet OSE meeting minutes (chase Hadri), send to OSE and file', true],
+  ['01-04', 'adm', 'SSL renewal', 'SSL certificate renewal: start follow-up with Fakhitah'],
+  ['01-18', 'adm', 'Chase SSL', 'SSL certificate renewal: chase progress (Fakhitah, OIS, SirsiDynix)'],
+  ['07-05', 'adm', 'SSL next date', 'SSL certificate: confirm the next half-yearly renewal date', true],
+  ['02-10', 'adm', 'SirsiDynix call', 'SirsiDynix quarterly call with Kayla Wallace and the System LO', true],
+  ['05-12', 'adm', 'SirsiDynix call', 'SirsiDynix quarterly call with Kayla Wallace and the System LO', true],
+  ['08-11', 'adm', 'SirsiDynix call', 'SirsiDynix quarterly call with Kayla Wallace and the System LO', true],
+  ['11-10', 'adm', 'SirsiDynix call', 'SirsiDynix quarterly call with Kayla Wallace and the System LO', true],
+  ['02-15', 'fin', 'Open POs', 'Update open purchase orders (Feb/Mar round)'],
+  ['09-15', 'fin', 'Open POs', 'Update open purchase orders (Sep/Oct round)'],
+  ['03-15', 'fin', 'Chase Elsie', 'Chase Elsie on FY27 manpower and RFID approval'],
+  ['03-31', 'fin', 'FY27 PO', 'Confirm FY27 PO is issued and documents received'],
+  ['11-01', 'fin', 'Budget start', 'Start FY2028 budget planning with Lee Kong Sing and Elsie'],
+  ['11-12', 'fin', 'Chase budget', "FY2028 budget: chase Librarians' inputs"],
+  ['01-15', 'fin', 'OCLC quote', 'Get quotation from OCLC (Adeline; direct 1-year quote with print and e-title counts)', true],
+  ['01-29', 'fin', 'SILAS charges', 'Get SILAS schedule of charges from NLB (Kim Nguk Wong); chase if not received', true],
+  ['02-12', 'fin', 'SILAS SVP', 'Send SILAS approval request (SVP) for FY2027, with the OCLC quote and NLB fee advice', true],
+  ['02-19', 'fin', 'SILAS approval', 'SILAS approval received (chase if not)', true],
+  ['02-26', 'fin', 'SILAS confirm', 'Confirm SILAS subscription with NLB, copy Eik Sin Low; forward the approval to Elsie Lock', true],
+  ['04-16', 'fin', 'SILAS PO', 'Raise SILAS PO (Elsie Lock) and email it to Kim Nguk Wong', true]
+].forEach(([md, type, short, title, tentative]) => {
+  const [m, d] = md.split('-').map(Number);
+  add(new Date(YEAR, m - 1, d), type, short, title, tentative);
+});
+events.sort((a, b) => a.date.localeCompare(b.date));
+
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+const tagClass = e => `tag ${e.type}${e.tentative ? ' tentative' : ''}`;
+for (let m = 0; m < 12; m++) {
+  const section = el('section', 'month');
+  const name = new Date(YEAR, m, 1).toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
+  section.appendChild(el('h2', '', name));
+  const inMonth = el('div', 'periods');
+  const first = iso(new Date(YEAR, m, 1)), last = iso(new Date(YEAR, m + 1, 0));
+  const dayMonth = key => { const [y, mo, d] = key.split('-').map(Number); return new Date(y, mo - 1, d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }); };
+  PERIODS.filter(([from, to]) => from <= last && to >= first).forEach(([from, to, type, label]) =>
+    inMonth.appendChild(el('span', 'pill p-' + type, `${label}: ${dayMonth(from)} to ${dayMonth(to)}\n${HOURS[type]}`)));
+  section.appendChild(inMonth);
+  const grid = el('div', 'grid'), agenda = el('ul', 'agenda');
+  ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].forEach(d => grid.appendChild(el('div', 'dow', d)));
+  for (let i = (new Date(YEAR, m, 1).getDay() + 6) % 7; i > 0; i--) grid.appendChild(el('div', 'day blank'));
+  for (let d = new Date(YEAR, m, 1); d.getMonth() === m; d = addDays(d, 1)) {
+    const key = iso(d), holiday = HOLIDAYS[key];
+    const cell = el('div', 'day' + (d.getDay() % 6 === 0 ? ' weekend' : '') + (holiday ? ' holiday' : ''));
+    const period = periodOn(key);
+    if (period) { cell.classList.add('period', 'p-' + period[2]); cell.title = `${period[3]}\n${HOURS[period[2]]}`; }
+    cell.appendChild(el('div', 'num', String(d.getDate())));
+    const todays = events.filter(e => e.date === key);
+    if (holiday) todays.unshift({ type: 'hol', short: holiday, title: holiday + ' (public holiday)' });
+    for (const e of todays) {
+      const chip = el('span', tagClass(e), e.short);
+      chip.title = e.title;
+      cell.appendChild(chip);
+      const li = el('li');
+      li.appendChild(el('b', '', d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric' })));
+      const text = el('span');
+      text.append(el('span', tagClass(e), e.short), ' ' + e.title + (e.tentative ? ' (tentative)' : ''));
+      li.appendChild(text);
+      agenda.appendChild(li);
+    }
+    grid.appendChild(cell);
+  }
+  section.append(grid, agenda);
+  document.getElementById('months').appendChild(section);
+}
+
+// Calendar file: all-day entries, each with a reminder 5 days before (holidays and meetings excluded).
+function buildIcs() {
+  const esc = s => s.replace(/\\/g, '\\\\').replace(/[,;]/g, '\\$&');
+  const compact = s => s.replace(/-/g, '');
+  const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Work plan//EN'];
+  events.forEach((e, i) => {
+    const [y, m, d] = e.date.split('-').map(Number);
+    const title = esc((e.tentative ? '[Tentative] ' : '') + e.title);
+    lines.push('BEGIN:VEVENT', `UID:plan-${e.date}-${i}@workplan`, 'DTSTAMP:20261206T000000Z',
+      `DTSTART;VALUE=DATE:${compact(e.date)}`, `DTEND;VALUE=DATE:${compact(iso(new Date(y, m - 1, d + 1)))}`,
+      `SUMMARY:${title}`);
+    if (!/meeting \(first Monday\)|^OSE quarterly/.test(e.title)) {
+      lines.push('BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${title}`, 'TRIGGER:-P5D', 'END:VALARM');
+    }
+    lines.push('END:VEVENT');
+  });
+  PERIODS.forEach(([from, to, type, label]) => {
+    const [y, m, d] = to.split('-').map(Number);
+    lines.push('BEGIN:VEVENT', `UID:term-${from}@workplan`, 'DTSTAMP:20261206T000000Z',
+      `DTSTART;VALUE=DATE:${compact(from)}`, `DTEND;VALUE=DATE:${compact(iso(new Date(y, m - 1, d + 1)))}`,
+      `SUMMARY:${esc('RP: ' + label)}`, `DESCRIPTION:${esc('Library. ' + HOURS[type].replace('\n', '. ') + '. Closed Sundays and public holidays.')}`,'TRANSP:TRANSPARENT', 'END:VEVENT');
+  });
+  lines.push('END:VCALENDAR');
+  // Long lines must be folded in calendar files.
+  return lines.map(l => l.match(/.{1,70}/g).join('\r\n ')).join('\r\n') + '\r\n';
+}
+document.getElementById('ics').addEventListener('click', () => {
+  const a = el('a');
+  a.href = URL.createObjectURL(new Blob([buildIcs()], { type: 'text/calendar' }));
+  a.download = 'work-plan-2027.ics';
+  a.click();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How-to guide</title>
+<style>
+  :root {
+    --bg: #f6f5f1; --card: #ffffff; --text: #1f2421; --muted: #5d6660; --line: #dcdcd4;
+    --accent: #2f6b4f; --accent-soft: #e3efe8; --warn: #9a5b00; --danger: #a33a2c;
+    --chip: #ecebe4; --focus: #2f6b4f;
+  }
+  /* The dark colours are listed twice (system setting, and forced by demo mode): keep them the same. */
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #161917; --card: #1f2421; --text: #e8ebe8; --muted: #a2aba5; --line: #343b37;
+      --accent: #7cc39d; --accent-soft: #24372d; --warn: #e0a44a; --danger: #ef8a7b;
+      --chip: #2a302c; --focus: #7cc39d;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #161917; --card: #1f2421; --text: #e8ebe8; --muted: #a2aba5; --line: #343b37;
+    --accent: #7cc39d; --accent-soft: #24372d; --warn: #e0a44a; --danger: #ef8a7b;
+    --chip: #2a302c; --focus: #7cc39d;
+  }
+  html.demo { scrollbar-width: none; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 20px 16px 96px; }
+  h1 { font-size: 1.6rem; margin: 0 0 4px; color: var(--accent); }
+  h2 { font-size: 1.35rem; margin: 0; }
+  h3 { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 20px 0 6px; }
+  .sub { color: var(--muted); margin: 0 0 16px; }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  button {
+    min-height: 44px; padding: 8px 14px; border-radius: 10px; border: 1px solid var(--line);
+    background: var(--card); cursor: pointer;
+  }
+  a.btnlink { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--text); text-decoration: none; }
+  button.primary { background: var(--accent); border-color: var(--accent); color: var(--bg); font-weight: 600; }
+  button.danger { color: var(--danger); }
+  button.link { border: 0; background: none; color: var(--accent); padding: 8px 4px; }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  input[type=search], input[type=text], select, textarea {
+    width: 100%; min-height: 44px; padding: 10px 12px; border-radius: 10px;
+    border: 1px solid var(--line); background: var(--card); font-size: 16px;
+  }
+  textarea { min-height: 90px; resize: vertical; }
+  .toolbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+  .toolbar input[type=search] { flex: 1 1 220px; }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
+  .chip { min-height: 36px; padding: 4px 12px; border-radius: 999px; background: var(--chip); border: 1px solid transparent; font-size: .9rem; }
+  .chip[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+  .group-title { margin: 22px 0 8px; font-size: .85rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  .list { display: grid; gap: 10px; }
+  .card {
+    display: block; width: 100%; text-align: left; background: var(--card); border: 1px solid var(--line);
+    border-radius: 14px; padding: 14px 16px;
+  }
+  .card:hover { border-color: var(--accent); }
+  .card .title { font-weight: 600; font-size: 1.05rem; }
+  .card .when { color: var(--muted); font-size: .92rem; margin-top: 2px; }
+  .meta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; font-size: .85rem; color: var(--muted); }
+  .bar { height: 6px; border-radius: 3px; background: var(--chip); overflow: hidden; margin-top: 10px; }
+  .bar span { display: block; height: 100%; background: var(--accent); }
+  .badge { display: inline-block; padding: 1px 8px; border-radius: 999px; background: var(--chip); font-size: .8rem; color: var(--muted); }
+  .inprog { color: var(--warn); font-weight: 600; }
+  .empty { color: var(--muted); padding: 24px 0; text-align: center; }
+
+  .detail { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
+  .detail-head { display: flex; gap: 10px; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; }
+  .text { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .text a { color: var(--accent); }
+  ol.steps { list-style: none; padding: 0; margin: 0; }
+  ol.steps li { border-bottom: 1px solid var(--line); }
+  ol.steps li:last-child { border-bottom: 0; }
+  ol.steps li.heading { font-weight: 700; color: var(--accent); padding: 18px 0 6px; border-bottom: 2px solid var(--accent); }
+  ol.steps label { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; min-height: 44px; cursor: pointer; }
+  ol.steps input { width: 22px; height: 22px; margin: 2px 0 0; flex: none; accent-color: var(--accent); }
+  ol.steps .num { flex: none; width: 2em; color: var(--muted); font-variant-numeric: tabular-nums; }
+  ol.steps li.done .step-text { text-decoration: line-through; color: var(--muted); }
+  .actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 20px; }
+  .history { margin: 0; padding-left: 18px; color: var(--muted); font-size: .92rem; }
+
+  dialog { border: 1px solid var(--line); border-radius: 16px; background: var(--card); color: var(--text); padding: 0; width: min(640px, 96vw); }
+  dialog::backdrop { background: rgba(0,0,0,.45); }
+  dialog form { padding: 18px; display: grid; gap: 12px; max-height: 90vh; overflow: auto; }
+  dialog label { display: grid; gap: 4px; font-weight: 600; font-size: .92rem; }
+  dialog .hint { font-weight: 400; color: var(--muted); font-size: .85rem; }
+
+  #toast {
+    position: fixed; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom)); transform: translateX(-50%);
+    background: var(--text); color: var(--bg); padding: 8px 8px 8px 16px; border-radius: 12px;
+    display: none; align-items: center; gap: 8px; max-width: 92vw; box-shadow: 0 6px 20px rgba(0,0,0,.25);
+  }
+  #toast.show { display: flex; }
+  #toast button { background: transparent; color: var(--bg); border-color: transparent; font-weight: 700; text-decoration: underline; }
+  .hidden { display: none !important; }
+  @media print {
+    .toolbar, .chips, .actions, #toast, .no-print { display: none !important; }
+    body { background: #fff; color: #000; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>How-to guide</h1>
+    <p class="sub">Step-by-step reminders for recurring work: reports, invoices, claims and more.</p>
+  </header>
+
+  <section id="listView">
+    <div class="toolbar">
+      <input type="search" id="search" placeholder="Search, e.g. invoice, GRN, Lee Kong Sing" aria-label="Search procedures">
+      <button class="primary" id="addBtn">+ New</button>
+      <a class="btnlink" href="../calendar-2027.html">📅 Calendar</a>
+      <button id="exportBtn" title="Save a backup file">Backup</button>
+      <button id="importBtn" title="Load a backup file">Restore</button>
+      <input type="file" id="importFile" accept="application/json,.json" class="hidden">
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Filter by how often"></div>
+    <div id="list"></div>
+  </section>
+
+  <section id="detailView" class="hidden"></section>
+</div>
+
+<dialog id="editDialog">
+  <form method="dialog" id="editForm">
+    <h2 id="editTitle">New procedure</h2>
+    <label>Name<input type="text" name="title" required placeholder="e.g. Manpower invoice"></label>
+    <label>How often
+      <select name="frequency"></select>
+    </label>
+    <label>When<span class="hint">e.g. 2nd working day of each month</span><input type="text" name="when"></label>
+    <label>Who to go to<textarea name="goTo" rows="2"></textarea></label>
+    <label>Steps<span class="hint">One step per line. These become tick boxes. Start a line with # to make a heading.</span><textarea name="steps" rows="7"></textarea></label>
+    <label>Who to chase<textarea name="chase" rows="2"></textarea></label>
+    <label>Notes, files and links<textarea name="notes" rows="3"></textarea></label>
+    <div class="actions">
+      <button class="primary" value="save">Save</button>
+      <button value="cancel" formnovalidate>Cancel</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="toast" role="status" aria-live="polite"><span id="toastText"></span><button id="toastAction" class="hidden">Undo</button></div>
+
+<script src="app.js"></script>
+</body>
+</html>
